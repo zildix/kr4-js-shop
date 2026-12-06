@@ -101,6 +101,16 @@
 ### Принцип безопасного вывода данных
 Для пользовательских данных и данных, которые в будущем могут прийти из формы, `localStorage` или API, используется `textContent`, а не `innerHTML`: `textContent` выводит строку как обычный текст, а `innerHTML` разбирает её как HTML и может выполнить вредоносную разметку.
 
+## Практическая работа №16
+
+Тема: «JavaScript: базовые задачи. Условные операторы, циклы, массивы и методы массивов».
+
+Выполнено:
+- один объект товара заменён на массив `products` (12 товаров с единой структурой);
+- реализованы `getProductTitles` (map), `getAvailableProducts` (filter), `searchProducts`, `filterProductsByCategory`, `sortProductsByPrice` (сортировка копии массива), `findProductById` (find), `calculateTotalPrice` (reduce), `countAvailableProducts`, `calculateAveragePrice`, `getPreparedProducts`;
+- результаты проверены через `console.log` / `console.table`;
+- краткая статистика выведена на страницу через `textContent`.
+
 ## История выполнения практических работ
 
 - **Практическая работа 1-7:** Создание базового HTML/CSS каркаса, семантика, БЭМ, Grid и Flexbox (Сдача КР №1).
