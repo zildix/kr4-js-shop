@@ -1,27 +1,19 @@
 // ==========================================
-// Практическая работа №15: переменные, типы, функции
+// ПР №15: переменные, типы, функции расчёта
 // ==========================================
-console.log('Файл main.js подключён');
-console.log(product);
-console.table(product);
-
-// Форматирование цены: возвращает строку (return, а не console.log)
 function formatPrice(price) {
   return `${price} руб.`;
 }
 
-// Размер скидки в рублях
 function calculateDiscount(price, discountPercent) {
   return price * discountPercent / 100;
 }
 
-// Итоговая цена: сначала считаем число, форматируем строку позже
 function calculateFinalPrice(price, discountPercent) {
   const discountValue = calculateDiscount(price, discountPercent);
   return price - discountValue;
 }
 
-// Статус товара по полю isAvailable
 function getProductStatus(product) {
   if (product.isAvailable) {
     return 'В наличии';
@@ -29,39 +21,119 @@ function getProductStatus(product) {
   return 'Нет в наличии';
 }
 
-// Краткое описание товара для проверки
 function createProductSummary(product) {
   const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
   const status = getProductStatus(product);
   return `${product.title}: ${formatPrice(finalPrice)} | Статус: ${status}`;
 }
 
-const discountValue = calculateDiscount(product.price, product.discountPercent);
-const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-const productSummary = createProductSummary(product);
+// ==========================================
+// ПР №16: массив товаров, поиск, фильтрация, сортировка, расчёты
+// ==========================================
 
-console.log(formatPrice(product.price));
-console.log(discountValue);
-console.log(finalPrice);
-console.log(getProductStatus(product));
-console.log(productSummary);
+// Названия всех товаров (map -> новый массив)
+function getProductTitles(products) {
+  return products.map((product) => product.title);
+}
 
-// Безопасный вывод: textContent, а не innerHTML.
-// Проверки if нужны, потому что main.js подключён на нескольких страницах.
+// Только товары в наличии (filter)
+function getAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable);
+}
+
+// Поиск по названию: регистр и лишние пробелы не важны
+function searchProducts(products, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (normalizedQuery === '') {
+    return products;
+  }
+  return products.filter((product) => {
+    return product.title.toLowerCase().includes(normalizedQuery);
+  });
+}
+
+// Фильтр по категории: 'all' возвращает все товары
+function filterProductsByCategory(products, category) {
+  if (category === 'all') {
+    return products;
+  }
+  return products.filter((product) => product.category === category);
+}
+
+// Сортировка по цене. Работает с КОПИЕЙ массива, исходный порядок не ломается
+function sortProductsByPrice(products, direction = 'asc') {
+  const productsCopy = [...products];
+  if (direction === 'desc') {
+    return productsCopy.sort((a, b) => b.price - a.price);
+  }
+  return productsCopy.sort((a, b) => a.price - b.price);
+}
+
+// Поиск товара по id (find возвращает товар или undefined)
+function findProductById(products, id) {
+  return products.find((product) => product.id === id);
+}
+
+// Общая стоимость (reduce с начальным значением 0)
+function calculateTotalPrice(products) {
+  return products.reduce((sum, product) => sum + product.price, 0);
+}
+
+function countAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable).length;
+}
+
+function calculateAveragePrice(products) {
+  if (products.length === 0) {
+    return 0;
+  }
+  return Math.round(calculateTotalPrice(products) / products.length);
+}
+
+// Комбинация: поиск -> категория -> сортировка
+function getPreparedProducts(products, query, category, sortDirection) {
+  let result = [...products];
+  result = searchProducts(result, query);
+  result = filterProductsByCategory(result, category);
+  result = sortProductsByPrice(result, sortDirection);
+  return result;
+}
+
+// ------------------------------------------
+// Проверка через консоль
+// ------------------------------------------
+console.log('Файл main.js подключён');
+console.table(products);
+console.log(getProductTitles(products));
+console.table(getAvailableProducts(products));
+console.table(searchProducts(products, 'ко'));
+console.table(filterProductsByCategory(products, 'consoles'));
+console.table(sortProductsByPrice(products, 'asc'));
+console.log(findProductById(products, 3));
+console.log('Общая стоимость:', calculateTotalPrice(products));
+console.log('В наличии:', countAvailableProducts(products));
+console.log('Средняя цена:', calculateAveragePrice(products));
+console.table(getPreparedProducts(products, 'ко', 'consoles', 'asc'));
+console.log(createProductSummary(products[0]));
+
+// ------------------------------------------
+// Вывод на страницу только через textContent
+// ------------------------------------------
 const messageElement = document.querySelector('.js-message');
 const productOutputElement = document.querySelector('.product-output');
 
 if (messageElement) {
-  messageElement.textContent = 'JavaScript подключён корректно.';
+  messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
 }
 if (productOutputElement) {
-  productOutputElement.textContent = productSummary;
+  productOutputElement.textContent = [
+    createProductSummary(products[0]),
+    `Всего товаров: ${products.length}`,
+    `Товаров в наличии: ${countAvailableProducts(products)}`,
+    `Средняя цена: ${calculateAveragePrice(products)} руб.`,
+    `Результатов поиска "ко": ${searchProducts(products, 'ко').length}`
+  ].join('\n');
 }
-
-// Демонстрация небезопасного подхода (закомментировано, в проекте не используется):
-// const unsafeExample = '<img src=x onerror=alert(1)>';
-// productOutputElement.innerHTML = unsafeExample;   // HTML будет выполнен — опасно
-// productOutputElement.textContent = unsafeExample; // выведется как обычный текст
 
 // ==========================================
 // Поведение интерфейса из КР №3 (модальное окно, меню, «Наверх»)
