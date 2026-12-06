@@ -1,3 +1,71 @@
+// ==========================================
+// Практическая работа №15: переменные, типы, функции
+// ==========================================
+console.log('Файл main.js подключён');
+console.log(product);
+console.table(product);
+
+// Форматирование цены: возвращает строку (return, а не console.log)
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+// Размер скидки в рублях
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+// Итоговая цена: сначала считаем число, форматируем строку позже
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+// Статус товара по полю isAvailable
+function getProductStatus(product) {
+  if (product.isAvailable) {
+    return 'В наличии';
+  }
+  return 'Нет в наличии';
+}
+
+// Краткое описание товара для проверки
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+  return `${product.title}: ${formatPrice(finalPrice)} | Статус: ${status}`;
+}
+
+const discountValue = calculateDiscount(product.price, product.discountPercent);
+const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+const productSummary = createProductSummary(product);
+
+console.log(formatPrice(product.price));
+console.log(discountValue);
+console.log(finalPrice);
+console.log(getProductStatus(product));
+console.log(productSummary);
+
+// Безопасный вывод: textContent, а не innerHTML.
+// Проверки if нужны, потому что main.js подключён на нескольких страницах.
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+
+if (messageElement) {
+  messageElement.textContent = 'JavaScript подключён корректно.';
+}
+if (productOutputElement) {
+  productOutputElement.textContent = productSummary;
+}
+
+// Демонстрация небезопасного подхода (закомментировано, в проекте не используется):
+// const unsafeExample = '<img src=x onerror=alert(1)>';
+// productOutputElement.innerHTML = unsafeExample;   // HTML будет выполнен — опасно
+// productOutputElement.textContent = unsafeExample; // выведется как обычный текст
+
+// ==========================================
+// Поведение интерфейса из КР №3 (модальное окно, меню, «Наверх»)
+// ==========================================
 document.addEventListener('DOMContentLoaded', () => {
 
   const orderDialog = document.getElementById('order-dialog');
