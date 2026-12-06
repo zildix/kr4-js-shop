@@ -614,3 +614,18 @@ a.button--primary:hover {
 .advantage-card__description {
   color: var(--color-muted);
 }
+/* ===============================
+   10. Блок проверки JavaScript (ПР №15)
+   =============================== */
+.js-check {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+.product-output {
+  padding: 16px;
+  overflow-x: auto;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
