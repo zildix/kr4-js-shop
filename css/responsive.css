@@ -116,3 +116,50 @@ img, video {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* ===========================
+   КР №4: корзина, окно товара, шапка
+   =========================== */
+@media (min-width: 640px) {
+  .cart-item {
+    grid-template-columns: 72px 1fr auto auto auto;
+  }
+  .product-dialog__body {
+    grid-template-columns: 1fr 1fr;
+  }
+  .product-dialog__body > .table-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 768px) {
+  .site-nav__link {
+    padding: var(--space-sm) var(--space-md);
+  }
+  .theme-toggle {
+    width: auto;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: none;
+    border-radius: var(--radius-sm);
+  }
+  .toast-region {
+    bottom: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* Каталог с боковой панелью: максимум 3 колонки, описание ограничено тремя строками */
+@media (min-width: 1280px) {
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.product-card__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
