@@ -1,0 +1,118 @@
+/*
+  Адаптивные стили (Mobile First).
+  Здесь элементы выстраиваются в сетку только для планшетов и ПК.
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.product-card {
+  min-width: 0;
+}
+.product-card__title,
+.product-card__description {
+  overflow-wrap: break-word;
+}
+
+/* ===========================
+   Планшеты и мелкие десктопы (640px+)
+   =========================== */
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===========================
+   Обычные планшеты (768px+)
+   =========================== */
+@media (min-width: 768px) {
+  header, main, footer {
+    padding: var(--space-lg);
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 7vw, 56px);
+  }
+
+  /* Перестроение меню на десктопе */
+  .mobile-menu-toggle {
+    display: none;
+  }
+  .site-nav {
+    display: block;
+    width: auto;
+    position: static; 
+    background-color: transparent;
+    padding-bottom: 0;
+    box-shadow: none;
+  }
+  .site-nav__list {
+    flex-direction: row; 
+    margin: 0;
+    gap: var(--space-md);
+  }
+  
+  .site-nav__link {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: none;
+    border-radius: var(--radius-sm); 
+  }
+
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .order-form__field--wide {
+    grid-column: 1 / -1;
+  }
+  
+  .product-page__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .back-to-top {
+    right: 32px;
+    bottom: 32px;
+  }
+}
+
+/* ===========================
+   Широкий Desktop (1024px+)
+   =========================== */
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+  
+  .catalog-filters {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* ===========================
+   Ультраширокие (1280px+)
+   =========================== */
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .advantages-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
