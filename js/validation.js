@@ -101,7 +101,7 @@ function initOrderForm(form) {
   const nameInput = form.querySelector('[name="name"]');
   const emailInput = form.querySelector('[name="email"]');
   const phoneInput = form.querySelector('[name="phone"]');
-  const productSelect = form.querySelector('[name="product"][data-required-select]');
+  const productSelect = form.querySelector('[name="product"]');
   const agreementInput = form.querySelector('[name="agreement"]');
   const formMessage = form.querySelector('.form-message');
 
@@ -171,7 +171,9 @@ function initOrderForm(form) {
   }
 
   function validateProduct() {
-    if (!productSelect) {
+    // Если в корзине есть товары, они войдут в заявку — выбор товара не нужен
+    const cartHasItems = typeof getCartCount === 'function' && getCartCount() > 0;
+    if (!productSelect || cartHasItems) {
       return true;
     }
     if (productSelect.value === '') {
@@ -207,6 +209,9 @@ function initOrderForm(form) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (form.hasAttribute('aria-busy')) {
+      return; // заявка уже отправляется
+    }
 
     const checks = [
       [productSelect, validateProduct],
@@ -226,10 +231,42 @@ function initOrderForm(form) {
       return;
     }
 
-    setMessage('Форма прошла проверку. Заявка подготовлена, данные никуда не отправлялись.', 'success');
-    console.log('Форма прошла учебную проверку; данные не отправлены.');
-    form.reset();
+    submitRequest();
   });
+
+  // Имитация отправки: данные никуда не уходят, пользователь видит состояния формы
+  function submitRequest() {
+    const submitButton = form.querySelector('[type="submit"]');
+    const userName = nameInput ? nameInput.value.trim() : '';
+    const selectedId = productSelect && productSelect.value !== '' ? Number(productSelect.value) : null;
+    const usesCart = form.hasAttribute('data-use-cart') && typeof getCartCount === 'function' && getCartCount() > 0;
+    const totals = usesCart ? calculateCartTotals() : null;
+    const chosenProduct = selectedId ? findProductById(products, selectedId) : null;
+
+    submitButton.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    setMessage('Отправляем заявку…', '');
+
+    window.setTimeout(() => {
+      const requestNumber = Math.floor(100000 + Math.random() * 900000);
+      let details = 'Менеджер свяжется с вами';
+      if (totals) {
+        details = `Товаров: ${totals.count}, сумма: ${formatPrice(totals.total)}`;
+      } else if (chosenProduct) {
+        details = `Товар: ${chosenProduct.title}`;
+      }
+      // Имя пользователя попадает на страницу только через textContent
+      setMessage(`${userName}, заявка № ${requestNumber} принята. ${details} (учебная имитация: данные не отправлялись).`, 'success');
+
+      if (usesCart) {
+        clearCart();
+      }
+      form.reset();
+      submitButton.disabled = false;
+      form.removeAttribute('aria-busy');
+      form.dispatchEvent(new CustomEvent('order:submitted', { bubbles: true, detail: { requestNumber } }));
+    }, 900);
+  }
 
   // Проверяем поле при уходе из него; если ошибка уже показана — перепроверяем при вводе,
   // чтобы она исчезла сразу после исправления (и не мигала на первом символе)

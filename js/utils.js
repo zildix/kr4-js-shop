@@ -36,3 +36,8 @@ function createProductSummary(product) {
   const status = getProductStatus(product);
   return `${product.title}: ${formatPrice(finalPrice)} | Статус: ${status}`;
 }
+
+// Поиск товара по id: find возвращает товар или undefined, поэтому вызывающий код проверяет результат
+function findProductById(products, id) {
+  return products.find((product) => product.id === id);
+}

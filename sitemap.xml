@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://zildix.github.io/kr1-html-css-shop/</loc>
+    <loc>https://zildix.github.io/kr4-js-shop/</loc>
   </url>
   <url>
-    <loc>https://zildix.github.io/kr1-html-css-shop/catalog.html</loc>
+    <loc>https://zildix.github.io/kr4-js-shop/catalog.html</loc>
   </url>
   <url>
-    <loc>https://zildix.github.io/kr1-html-css-shop/contacts.html</loc>
+    <loc>https://zildix.github.io/kr4-js-shop/product.html?id=1</loc>
+  </url>
+  <url>
+    <loc>https://zildix.github.io/kr4-js-shop/cart.html</loc>
+  </url>
+  <url>
+    <loc>https://zildix.github.io/kr4-js-shop/order.html</loc>
+  </url>
+  <url>
+    <loc>https://zildix.github.io/kr4-js-shop/contacts.html</loc>
   </url>
 </urlset>
