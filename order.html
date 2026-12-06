@@ -42,31 +42,35 @@
     <div class="order-page__container">
       <h1 class="order-page__title">Оформление заявки</h1>
 
-      <form class="order-form" id="order-form" action="#" method="post">
-        <div class="order-form__field">
+      <form class="order-form" id="order-form" action="#" method="post" novalidate>
+        <div class="order-form__field order-form__field--wide">
           <label class="order-form__label" for="order-product">Выберите товар</label>
-          <select class="order-form__select" id="order-product" name="product" required>
+          <select class="order-form__select" id="order-product" name="product" data-required-select>
             <option value="">-- Выберите товар из каталога --</option>
-            <option value="ps5">Игровая приставка Sony PlayStation 5 — 54 990 руб.</option>
-            <option value="headphones">Беспроводные наушники Sony WH-1000XM5 — 29 990 руб.</option>
-            <option value="monitor">Игровой монитор 27" LG UltraGear — 26 490 руб.</option>
+            <option value="1">Sony PlayStation 5 — 54 990 руб.</option>
+            <option value="2">Наушники Sony WH-1000XM5 — 26 991 руб.</option>
+            <option value="3">Монитор 27" LG UltraGear — 26 490 руб.</option>
           </select>
+          <p class="form-error" id="order-product-error"></p>
         </div>
         <div class="order-form__field">
           <label class="order-form__label" for="order-name">Имя</label>
-          <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" required>
+          <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" autocomplete="name">
+          <p class="form-error" id="order-name-error"></p>
         </div>
         <div class="order-form__field">
           <label class="order-form__label" for="order-email">E-mail</label>
-          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" required>
+          <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email">
+          <p class="form-error" id="order-email-error"></p>
         </div>
         <div class="order-form__field">
           <label class="order-form__label" for="order-phone">Телефон</label>
-          <input class="order-form__input" id="order-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+          <input class="order-form__input" id="order-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" autocomplete="tel">
+          <p class="form-error" id="order-phone-error"></p>
         </div>
         <div class="order-form__field">
           <label class="order-form__label" for="order-topic">Тема заявки</label>
-          <select class="order-form__select" id="order-topic" name="topic" required>
+          <select class="order-form__select" id="order-topic" name="topic">
             <option value="product" selected>Заказ товара</option>
             <option value="consultation">Консультация</option>
             <option value="delivery">Доставка</option>
@@ -77,14 +81,16 @@
           <textarea class="order-form__textarea" id="order-comment" name="comment" rows="3" placeholder="Укажите дополнительную информацию"></textarea>
         </div>
         <div class="order-form__field order-form__field--wide">
-          <label>
-            <input id="order-agreement" name="agreement" type="checkbox" required checked>
+          <label class="order-form__check">
+            <input id="order-agreement" name="agreement" type="checkbox">
             Я согласен на обработку персональных данных
           </label>
+          <p class="form-error" id="order-agreement-error"></p>
         </div>
         <div class="order-form__actions">
           <button class="button button--primary" type="submit">Отправить заявку</button>
         </div>
+        <p class="form-message" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -100,6 +106,9 @@
 </button>
 
 <script src="js/data.js" defer></script>
+<script src="js/utils.js" defer></script>
+<script src="js/catalog.js" defer></script>
+<script src="js/validation.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

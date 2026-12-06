@@ -1,103 +1,4 @@
-// ==========================================
-// ПР №15: переменные, типы, функции расчёта
-// ==========================================
-function formatPrice(price) {
-  return `${price} руб.`;
-}
-
-function calculateDiscount(price, discountPercent) {
-  return price * discountPercent / 100;
-}
-
-function calculateFinalPrice(price, discountPercent) {
-  const discountValue = calculateDiscount(price, discountPercent);
-  return price - discountValue;
-}
-
-function getProductStatus(product) {
-  if (product.isAvailable) {
-    return 'В наличии';
-  }
-  return 'Нет в наличии';
-}
-
-function createProductSummary(product) {
-  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-  const status = getProductStatus(product);
-  return `${product.title}: ${formatPrice(finalPrice)} | Статус: ${status}`;
-}
-
-// ==========================================
-// ПР №16: массив товаров, поиск, фильтрация, сортировка, расчёты
-// ==========================================
-
-// Названия всех товаров (map -> новый массив)
-function getProductTitles(products) {
-  return products.map((product) => product.title);
-}
-
-// Только товары в наличии (filter)
-function getAvailableProducts(products) {
-  return products.filter((product) => product.isAvailable);
-}
-
-// Поиск по названию: регистр и лишние пробелы не важны
-function searchProducts(products, query) {
-  const normalizedQuery = query.trim().toLowerCase();
-  if (normalizedQuery === '') {
-    return products;
-  }
-  return products.filter((product) => {
-    return product.title.toLowerCase().includes(normalizedQuery);
-  });
-}
-
-// Фильтр по категории: 'all' возвращает все товары
-function filterProductsByCategory(products, category) {
-  if (category === 'all') {
-    return products;
-  }
-  return products.filter((product) => product.category === category);
-}
-
-// Сортировка по цене. Работает с КОПИЕЙ массива, исходный порядок не ломается
-function sortProductsByPrice(products, direction = 'asc') {
-  const productsCopy = [...products];
-  if (direction === 'desc') {
-    return productsCopy.sort((a, b) => b.price - a.price);
-  }
-  return productsCopy.sort((a, b) => a.price - b.price);
-}
-
-// Поиск товара по id (find возвращает товар или undefined)
-function findProductById(products, id) {
-  return products.find((product) => product.id === id);
-}
-
-// Общая стоимость (reduce с начальным значением 0)
-function calculateTotalPrice(products) {
-  return products.reduce((sum, product) => sum + product.price, 0);
-}
-
-function countAvailableProducts(products) {
-  return products.filter((product) => product.isAvailable).length;
-}
-
-function calculateAveragePrice(products) {
-  if (products.length === 0) {
-    return 0;
-  }
-  return Math.round(calculateTotalPrice(products) / products.length);
-}
-
-// Комбинация: поиск -> категория -> сортировка
-function getPreparedProducts(products, query, category, sortDirection) {
-  let result = [...products];
-  result = searchProducts(result, query);
-  result = filterProductsByCategory(result, category);
-  result = sortProductsByPrice(result, sortDirection);
-  return result;
-}
+// main.js — общая инициализация проекта: диагностика, меню, кнопка «Наверх», модальное окно.
 
 // ------------------------------------------
 // Проверка через консоль
@@ -113,7 +14,7 @@ console.log(findProductById(products, 3));
 console.log('Общая стоимость:', calculateTotalPrice(products));
 console.log('В наличии:', countAvailableProducts(products));
 console.log('Средняя цена:', calculateAveragePrice(products));
-console.table(getPreparedProducts(products, 'ко', 'consoles', 'asc'));
+console.table(getPreparedProducts(products, { query: 'ко', category: 'consoles', sort: 'price-asc' }));
 console.log(createProductSummary(products[0]));
 
 // ------------------------------------------
@@ -218,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Валидация и отправка формы
-  if (orderForm) {
+  if (orderForm && orderDialog) {
     orderForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
