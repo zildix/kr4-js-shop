@@ -76,7 +76,7 @@ const products = [
     discountPercent: 5,
     rating: 4.7,
     isAvailable: true,
-    image: 'images/xbox-series-x.svg',
+    image: 'images/xbox-series-x.png',
     description: 'Самая мощная консоль Xbox: 4K до 120 FPS, быстрый SSD и обратная совместимость с играми прошлых поколений.',
     specs: {
       'Тип': 'Стационарная консоль',
@@ -95,7 +95,7 @@ const products = [
     discountPercent: 0,
     rating: 4.6,
     isAvailable: false,
-    image: 'images/nintendo-switch-oled.svg',
+    image: 'images/nintendo-switch-oled.png',
     description: 'Гибридная консоль с 7-дюймовым OLED-экраном: играйте дома на телевизоре или в дороге в портативном режиме.',
     specs: {
       'Тип': 'Гибридная консоль',
@@ -114,7 +114,7 @@ const products = [
     discountPercent: 10,
     rating: 4.8,
     isAvailable: true,
-    image: 'images/logitech-g-pro-x.svg',
+    image: 'images/logitech-g-pro-x.png',
     description: 'Сверхлёгкая беспроводная мышь для киберспорта: вес менее 65 граммов и сенсор HERO 25K.',
     specs: {
       'Тип': 'Беспроводная, игровая',
@@ -133,7 +133,7 @@ const products = [
     discountPercent: 0,
     rating: 4.5,
     isAvailable: true,
-    image: 'images/keychron-k8.svg',
+    image: 'images/keychron-k8.png',
     description: 'Компактная механическая клавиатура TKL с подсветкой, hot-swap переключателями и подключением по Bluetooth.',
     specs: {
       'Формат': 'TKL (87 клавиш)',
@@ -152,7 +152,7 @@ const products = [
     discountPercent: 15,
     rating: 4.4,
     isAvailable: true,
-    image: 'images/dualsense-edge.svg',
+    image: 'images/dualsense-edge.png',
     description: 'Профессиональный геймпад для PS5: сменные стики, настраиваемые профили и регулируемые триггеры.',
     specs: {
       'Совместимость': 'PlayStation 5, ПК',
@@ -171,7 +171,7 @@ const products = [
     discountPercent: 0,
     rating: 4.6,
     isAvailable: true,
-    image: 'images/jbl-charge-5.svg',
+    image: 'images/jbl-charge-5.png',
     description: 'Портативная колонка с мощным басом, защитой от воды IP67 и функцией powerbank для смартфона.',
     specs: {
       'Тип': 'Портативная, стерео',
@@ -190,7 +190,7 @@ const products = [
     discountPercent: 20,
     rating: 4.5,
     isAvailable: true,
-    image: 'images/hyperx-cloud-ii.svg',
+    image: 'images/hyperx-cloud-ii.png',
     description: 'Игровая гарнитура с виртуальным объёмным звуком 7.1, мягкими амбушюрами и съёмным микрофоном.',
     specs: {
       'Тип': 'Полноразмерная, проводная',
@@ -209,7 +209,7 @@ const products = [
     discountPercent: 8,
     rating: 4.6,
     isAvailable: true,
-    image: 'images/samsung-odyssey-g5.svg',
+    image: 'images/samsung-odyssey-g5.png',
     description: 'Изогнутый игровой монитор 1000R с разрешением QHD, частотой 165 Гц и поддержкой FreeSync Premium.',
     specs: {
       'Диагональ': '32 дюйма',
@@ -228,7 +228,7 @@ const products = [
     discountPercent: 0,
     rating: 4.4,
     isAvailable: false,
-    image: 'images/dell-s2722qc.svg',
+    image: 'images/dell-s2722qc.png',
     description: 'Офисный 4K-монитор с точной цветопередачей, USB-C подключением и зарядкой ноутбука по одному кабелю.',
     specs: {
       'Диагональ': '27 дюймов',
